@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: pawsitively-innocent
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.22.0"
+      - key: AI_RECORDING_MODEL
+        value: "scripted"
+      - key: AI_DEMO_SPEED
+        value: "1"
